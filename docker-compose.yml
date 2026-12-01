@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-jalrakshak}
+      POSTGRES_USER: ${POSTGRES_USER:-jalrakshak}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in compose.env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - jalrakshak_postgres_data:/var/lib/postgresql/data
+      - ./backend/docker/postgis-init.sql:/docker-entrypoint-initdb.d/010-postgis.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  postgres-test:
+    image: postgis/postgis:16-3.4
+    profiles: ["test"]
+    restart: "no"
+    environment:
+      POSTGRES_DB: ${POSTGRES_TEST_DB:-jalrakshak_phase2e_test}
+      POSTGRES_USER: ${POSTGRES_TEST_USER:-jalrakshak_test}
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:?Set POSTGRES_TEST_PASSWORD in compose.env}
+    ports:
+      - "127.0.0.1:${POSTGRES_TEST_PORT:-55432}:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ./backend/docker/postgis-init.sql:/docker-entrypoint-initdb.d/010-postgis.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  jalrakshak_postgres_data:

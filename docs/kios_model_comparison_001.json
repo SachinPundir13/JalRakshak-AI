@@ -1,0 +1,330 @@
+{
+  "note": "Secondary comparison added after the first KIOS test result was known; all rows reported; selection on validation only.",
+  "rows": {
+    "hgb__flow_history_area": {
+      "alert_precision": 0.497,
+      "alert_rate": 0.301,
+      "alert_recall": 0.497,
+      "ci": {
+        "ap_a": [
+          0.4618,
+          0.5844
+        ],
+        "auc_a": [
+          0.7095,
+          0.7663
+        ]
+      },
+      "params": {
+        "max_depth": 2,
+        "n": 300
+      },
+      "seed_auc_sd": 0.0,
+      "test": {
+        "ap": 0.5244,
+        "auc": 0.7388,
+        "n": 1098
+      },
+      "val_ap": 0.3998,
+      "within_area_auc": [
+        0.694,
+        0.64,
+        0.612,
+        0.663,
+        0.5,
+        0.558
+      ],
+      "within_area_auc_mean": 0.611
+    },
+    "hgb__flow_only": {
+      "alert_precision": 0.468,
+      "alert_rate": 0.339,
+      "alert_recall": 0.527,
+      "ci": {
+        "ap_a": [
+          0.4047,
+          0.5292
+        ],
+        "auc_a": [
+          0.6673,
+          0.7317
+        ]
+      },
+      "params": {
+        "max_depth": 2,
+        "n": 300
+      },
+      "seed_auc_sd": 0.0,
+      "test": {
+        "ap": 0.4626,
+        "auc": 0.7018,
+        "n": 1098
+      },
+      "val_ap": 0.3451,
+      "within_area_auc": [
+        0.637,
+        0.65,
+        0.569,
+        0.58,
+        0.378,
+        0.594
+      ],
+      "within_area_auc_mean": 0.568
+    },
+    "hgb__history_area": {
+      "alert_precision": 0.487,
+      "alert_rate": 0.279,
+      "alert_recall": 0.452,
+      "ci": {
+        "ap_a": [
+          0.4066,
+          0.555
+        ],
+        "auc_a": [
+          0.6934,
+          0.7537
+        ]
+      },
+      "params": {
+        "max_depth": 2,
+        "n": 100
+      },
+      "seed_auc_sd": 0.0,
+      "test": {
+        "ap": 0.4796,
+        "auc": 0.7246,
+        "n": 1098
+      },
+      "val_ap": 0.3689,
+      "within_area_auc": [
+        0.572,
+        0.628,
+        0.59,
+        0.584,
+        0.614,
+        0.464
+      ],
+      "within_area_auc_mean": 0.575
+    },
+    "reference__area_prior_only": {
+      "test": {
+        "ap": 0.4439,
+        "auc": 0.7132,
+        "n": 1098
+      },
+      "within_area_auc_mean": 0.5
+    },
+    "rf__flow_history_area": {
+      "alert_precision": 0.492,
+      "alert_rate": 0.301,
+      "alert_recall": 0.494,
+      "ci": {
+        "ap_a": [
+          0.4463,
+          0.5696
+        ],
+        "auc_a": [
+          0.7147,
+          0.7749
+        ]
+      },
+      "params": {
+        "leaf": 20,
+        "max_depth": 8
+      },
+      "seed_auc_sd": 0.0032,
+      "test": {
+        "ap": 0.5109,
+        "auc": 0.7448,
+        "n": 1098
+      },
+      "val_ap": 0.3918,
+      "within_area_auc": [
+        0.642,
+        0.725,
+        0.614,
+        0.657,
+        0.423,
+        0.472
+      ],
+      "within_area_auc_mean": 0.589
+    },
+    "rf__flow_only": {
+      "alert_precision": 0.468,
+      "alert_rate": 0.342,
+      "alert_recall": 0.533,
+      "ci": {
+        "ap_a": [
+          0.4046,
+          0.5305
+        ],
+        "auc_a": [
+          0.662,
+          0.7253
+        ]
+      },
+      "params": {
+        "leaf": 5,
+        "max_depth": 8
+      },
+      "seed_auc_sd": 0.0021,
+      "test": {
+        "ap": 0.4635,
+        "auc": 0.6959,
+        "n": 1098
+      },
+      "val_ap": 0.3593,
+      "within_area_auc": [
+        0.607,
+        0.684,
+        0.592,
+        0.56,
+        0.469,
+        0.591
+      ],
+      "within_area_auc_mean": 0.584
+    },
+    "rf__history_area": {
+      "alert_precision": 0.47,
+      "alert_rate": 0.301,
+      "alert_recall": 0.47,
+      "ci": {
+        "ap_a": [
+          0.4132,
+          0.5642
+        ],
+        "auc_a": [
+          0.6973,
+          0.7547
+        ]
+      },
+      "params": {
+        "leaf": 20,
+        "max_depth": 8
+      },
+      "seed_auc_sd": 0.0015,
+      "test": {
+        "ap": 0.4909,
+        "auc": 0.7258,
+        "n": 1098
+      },
+      "val_ap": 0.3702,
+      "within_area_auc": [
+        0.578,
+        0.556,
+        0.576,
+        0.613,
+        0.529,
+        0.463
+      ],
+      "within_area_auc_mean": 0.553
+    },
+    "xgb__flow_history_area": {
+      "alert_precision": 0.488,
+      "alert_rate": 0.306,
+      "alert_recall": 0.497,
+      "ci": {
+        "ap_a": [
+          0.4698,
+          0.5876
+        ],
+        "auc_a": [
+          0.7157,
+          0.7736
+        ]
+      },
+      "params": {
+        "max_depth": 2,
+        "n": 300
+      },
+      "seed_auc_sd": 0.0024,
+      "test": {
+        "ap": 0.5261,
+        "auc": 0.745,
+        "n": 1098
+      },
+      "val_ap": 0.4116,
+      "within_area_auc": [
+        0.679,
+        0.67,
+        0.629,
+        0.664,
+        0.569,
+        0.552
+      ],
+      "within_area_auc_mean": 0.627
+    },
+    "xgb__flow_only": {
+      "alert_precision": 0.463,
+      "alert_rate": 0.344,
+      "alert_recall": 0.53,
+      "ci": {
+        "ap_a": [
+          0.4077,
+          0.5211
+        ],
+        "auc_a": [
+          0.67,
+          0.7302
+        ]
+      },
+      "params": {
+        "max_depth": 3,
+        "n": 300
+      },
+      "seed_auc_sd": 0.0011,
+      "test": {
+        "ap": 0.4597,
+        "auc": 0.7025,
+        "n": 1098
+      },
+      "val_ap": 0.3557,
+      "within_area_auc": [
+        0.63,
+        0.667,
+        0.563,
+        0.568,
+        0.459,
+        0.6
+      ],
+      "within_area_auc_mean": 0.581
+    },
+    "xgb__history_area": {
+      "alert_precision": 0.51,
+      "alert_rate": 0.262,
+      "alert_recall": 0.445,
+      "ci": {
+        "ap_a": [
+          0.4201,
+          0.5648
+        ],
+        "auc_a": [
+          0.7033,
+          0.7644
+        ]
+      },
+      "params": {
+        "max_depth": 2,
+        "n": 100
+      },
+      "seed_auc_sd": 0.0022,
+      "test": {
+        "ap": 0.489,
+        "auc": 0.7336,
+        "n": 1098
+      },
+      "val_ap": 0.3769,
+      "within_area_auc": [
+        0.583,
+        0.627,
+        0.604,
+        0.605,
+        0.629,
+        0.504
+      ],
+      "within_area_auc_mean": 0.592
+    }
+  },
+  "test_base_rate": 0.301,
+  "test_rows": 1098
+}

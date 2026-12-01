@@ -1,0 +1,1 @@
+export type Complaint = { id: string; apiId?: string; apiStatus?: string; title: string; area: string; category: string; status: 'Open' | 'In progress' | 'Resolved'; priority: 'Critical' | 'High' | 'Medium' | 'Low'; date: string; reporter: string; description?: string }

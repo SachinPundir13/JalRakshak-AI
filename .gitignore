@@ -1,0 +1,73 @@
+node_modules/
+dist/
+dataset/private_staging/
+.env
+.env.*
+!.env.example
+backend/.demo-credentials.txt
+compose.env
+backend/ai/inspection/dataset/originals/
+backend/ai/inspection/dataset/intake/
+backend/ai/inspection/dataset/releases/
+backend/ai/inspection/dataset/manifests/*.json
+!backend/ai/inspection/dataset/manifests/README.md
+backend/ai/inspection/dataset/rights*.jsonl
+backend/ai/inspection/dataset/annotations/*.jsonl
+backend/ai/inspection/evaluation/registry*.jsonl
+backend/ai/inspection/models/artifacts/
+backend/ai/inspection/experiments/
+backend/ai/leakage/experiments/*/synthetic_windows.npz
+backend/ai/leakage/experiments/*/selected_model.joblib
+backend/ai/leakage/experiments/*/selected_model.pt
+*.pt
+*.pth
+*.onnx
+*.torchscript
+backend/.venv-detection/
+.npm-cache/
+test-results/
+playwright-report/
+# LeakDB model binaries are experimental outputs trained from licensed benchmark scenarios;
+# keep them local unless their distribution rights and research-only status are reviewed.
+backend/ai/leakage/experiments/leakdb_*/*.joblib
+
+# Python environments and caches
+.venv/
+venv/
+backend/.venv/
+__pycache__/
+.pytest_cache/
+.pytest-tmp/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and test artifacts
+*.log
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+
+# Build and temporary files
+*.tsbuildinfo
+
+# Downloaded benchmark datasets and local data
+dataset/public/battledim_runs/
+backend/ai/leakage/data/*.csv
+*.pkl
+
+# Local trained model artifacts
+*.joblib
+
+# Local diagnostic outputs
+backend/battledim_diagnostics.txt
+backend/battledim_inspection.txt
+
+# Backup files
+*.bak
+
+# Separate Next.js prototype (preserved locally)
+/frontend/
+
+# Historical leakage research experiments
+/backend/ai/leakage/experiments/

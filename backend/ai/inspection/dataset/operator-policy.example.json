@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "operators": [
+    {
+      "os_account": "REPLACE_WITH_DEPARTMENT_MANAGED_WINDOWS_ACCOUNT",
+      "actor_id": "DEPARTMENT_DIRECTORY_ID",
+      "role": "DEPARTMENT_ADMIN",
+      "organizations": ["REPLACE_WITH_EXACT_SOURCE_ORGANIZATION"],
+      "active": true
+    },
+    {
+      "os_account": "REPLACE_WITH_DEPARTMENT_ANNOTATOR_ACCOUNT",
+      "actor_id": "FIELD_WORKER_DIRECTORY_ID",
+      "role": "FIELD_WORKER",
+      "organizations": ["REPLACE_WITH_EXACT_SOURCE_ORGANIZATION"],
+      "active": true
+    }
+  ]
+}
+

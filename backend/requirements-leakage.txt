@@ -1,0 +1,7 @@
+# Leak-risk research track only (not needed by the API). Install into any venv, e.g. backend\.venv-detection.
+pandas>=2.2,<4
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+numpy>=1.26
+openpyxl>=3.1,<4
+xgboost>=2.1,<4

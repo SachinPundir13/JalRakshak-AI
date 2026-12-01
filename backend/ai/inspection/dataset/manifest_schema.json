@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JalRakshak AI inspection dataset manifest",
+  "type": "object",
+  "required": ["dataset_version", "records"],
+  "properties": {
+    "dataset_version": {"type": "string", "minLength": 1, "maxLength": 64},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["image_id", "split", "image_path", "category_id", "annotation_status", "annotator_id", "annotation_timestamp", "image_source", "source_license", "source_permission_reference", "consent_status", "usage_rights_status", "dataset_version", "content_sha256", "perceptual_hash"],
+        "properties": {
+          "image_id": {"type": "string"},
+          "split": {"enum": ["training", "validation", "testing"]},
+          "image_path": {"type": "string"},
+          "category_id": {"enum": ["LEAKAGE", "PIPE_DAMAGE", "TAP_DAMAGE", "WATERLOGGING", "TANK_OVERFLOW", "TANK_DAMAGE", "CORROSION", "VALVE_DAMAGE", "OTHER_DAMAGE", "UNCERTAIN"]},
+          "annotation_status": {"enum": ["pending", "approved", "rejected"]},
+          "annotator_id": {"type": ["string", "null"]},
+          "annotation_timestamp": {"type": ["string", "null"], "format": "date-time"},
+          "image_source": {"enum": ["approved_public", "department_owned", "citizen_complaint", "synthetic"]},
+          "source_license": {"type": "string", "minLength": 1},
+          "source_permission_reference": {"type": "string", "minLength": 1},
+          "consent_status": {"enum": ["documented", "not_required", "missing", "revoked"]},
+          "consent_reference": {"type": ["string", "null"]},
+          "usage_rights_status": {"enum": ["approved", "pending", "prohibited"]},
+          "dataset_version": {"type": "string"},
+          "notes": {"type": ["string", "null"]},
+          "group_id": {"type": ["string", "null"]},
+          "exclusion_reason": {"type": ["string", "null"]},
+          "content_sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+          "perceptual_hash": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{16}$"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

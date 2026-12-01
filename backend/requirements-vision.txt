@@ -1,0 +1,4 @@
+# Optional MobileNetV3-Small training/evaluation framework.
+# Pair and Python compatibility are documented in AI_TRAINING_GUIDE.md.
+torch==2.14.1
+torchvision==0.29.1

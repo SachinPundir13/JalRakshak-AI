@@ -1,0 +1,195 @@
+{
+  "manifest_type": "source_acquisition_plan",
+  "manifest_version": "1",
+  "reviewed_on": "2026-11-27",
+  "purpose": "Track public dataset sources that may be acquired for a controlled legal, provenance, image, label, and group-integrity review.",
+  "not_an_image_import_manifest": true,
+  "not_a_training_release": true,
+  "sources": [
+    {
+      "source_id": "leak_coffee_2026_v1",
+      "source_name": "Leak-Coffee 2026: Dataset",
+      "source_reference": "https://doi.org/10.5281/zenodo.22004925",
+      "source_information_url": "https://zenodo.org/records/22004925",
+      "source_organization": "Universidade Federal do ABC",
+      "source_type": "approved_public",
+      "source_license": "CC BY-NC 4.0",
+      "license_evidence": "Zenodo record lists Creative Commons Attribution Non Commercial 4.0 International.",
+      "intended_usage": "Non-commercial prototype/research only; preserve attribution and license. Do not use for commercial deployment or distribution without separate permission.",
+      "target_categories": [
+        "LEAKAGE"
+      ],
+      "source_label_summary": "Videos of leak versus normal agricultural drip irrigation conditions; exact label schema not stated on record page.",
+      "media_format": "RGB video archive",
+      "published_image_count": null,
+      "published_video_archive_size": "9.3 GB",
+      "published_split_metadata": "Not stated on the record page.",
+      "capture_group_strategy": "Recording/video identity is the indivisible group; never randomly split extracted frames.",
+      "normal_examples_present": true,
+      "acquisition_status": "APPROVED_FOR_NONCOMMERCIAL_CONTROLLED_ACQUISITION_REVIEW_NOT_DOWNLOADED",
+      "rights_review_status": "PENDING_ARCHIVE_AND_DERIVED_FRAME_REVIEW",
+      "annotation_review_status": "NOT_STARTED",
+      "training_eligibility": "NOT_APPROVED",
+      "required_checks": [
+        "Inspect README, archive file list, number of recordings, and label-to-recording/time mapping before extracting frames.",
+        "Verify that labels distinguish visible water leakage from other irrigation states and select frames only under an approved frame sampling protocol.",
+        "Preserve recording IDs as group_id and split by recording/site/setup, not frame.",
+        "Check visual overlap with JalRakshak target domain; report agricultural irrigation domain shift.",
+        "Preserve CC BY-NC 4.0 attribution; exclude from any commercial use absent separate permission.",
+        "Human-review derived image labels before import or model use."
+      ]
+    }
+  ],
+  "intake_row_contract": {
+    "manifest_file": "One root manifest.json or manifest.csv in a ZIP, with one row per image.",
+    "required_fields": [
+      "image_path",
+      "source_organization",
+      "source_type",
+      "source_reference",
+      "source_license",
+      "permission_reference",
+      "intended_usage",
+      "group_id"
+    ],
+    "source_type_value_for_these_sources": "approved_public",
+    "rights_and_annotation_initial_state": "Importer initializes every accepted image as PENDING_VERIFICATION and PENDING; import is not rights approval, annotation approval, or training eligibility.",
+    "group_id_rule": "Original video/recording/session group identifier; all derived frames from a group must stay within one split.",
+    "category_assignment_rule": "Do not use source labels as verified JalRakshak annotations. Use the independent human annotation/review workflow and supported taxonomy only.",
+    "file_hashes": "Computed by the existing importer from actual files; intentionally absent until an authorized package is acquired and validated."
+  },
+  "project_contract_gap": "Current taxonomy has no NORMAL/NO_DAMAGE category. UNCERTAIN is non-trainable. Normal source examples are retained as candidates but must not be imported as UNCERTAIN or used as a negative class until the training/annotation contract is explicitly extended and tested.",
+  "rejected_sources": [
+    {
+      "source_id": "tubers_visual_water_pipe_inspection_v1",
+      "source_name": "Visual Data from Water Pipe Inspection",
+      "source_reference": "https://doi.org/10.5281/zenodo.20136698",
+      "source_information_url": "https://tubers-project.eu/seeing-inside-the-pipe-tubers-shares-labelled-visual-inspection-data/",
+      "source_organization": "Bendabl; University of Essex",
+      "source_type": "approved_public",
+      "source_license": "CC BY 4.0",
+      "license_evidence": "Official TUBERS project source page states CC BY 4.0 and links to the Zenodo record.",
+      "intended_usage": "Non-exclusive image classification research/prototype; PIPE_DAMAGE candidate audit only. Preserve attribution and license notice.",
+      "target_categories": [
+        "PIPE_DAMAGE"
+      ],
+      "source_label_summary": "crack / no-crack; not an accepted JalRakshak label until independent human review",
+      "media_format": "JPG images",
+      "published_image_count": null,
+      "published_archive_size": "55.3 MB",
+      "published_split_metadata": "Source page reports training, validation, and test directories; group independence is unverified.",
+      "capture_group_strategy": "Extract original capture/session identifiers from package metadata; if unavailable, hold out for group-aware split review.",
+      "normal_examples_present": true,
+      "acquisition_status": "REJECTED_ABANDONED",
+      "rights_review_status": "NOT_APPROVED_FOR_USE",
+      "annotation_review_status": "PROHIBITED_BY_PROJECT_DECISION",
+      "training_eligibility": "PROHIBITED_BY_PROJECT_DECISION",
+      "required_checks": [
+        "Record archive checksum and verify file list against source release.",
+        "Count images and labels directly from labels.csv and directories.",
+        "Verify capture groups, duplicate/near-duplicate leakage, and source-provided split integrity.",
+        "Independently relabel every candidate into the supported JalRakshak taxonomy; do not equate no-crack with UNCERTAIN.",
+        "Check the package license/readme and preserve attribution in derived manifests."
+      ],
+      "rejection_reason": "User directed removal of TUBERS as an active or planned JalRakshak source after the Athens archive metadata inconsistencies.",
+      "use_prohibition": "Do not acquire further, annotate, import, train, validate, or test on this source for JalRakshak AI. Existing archive and private staging are retained untouched."
+    },
+    {
+      "source_id": "tubers_soft_robot_inspection_repair_athens_v1",
+      "source_name": "Soft Robot Image Inspection and Repair Data",
+      "source_reference": "https://doi.org/10.5281/zenodo.22831268",
+      "source_information_url": "https://tubers-project.eu/from-inspection-to-repair-new-tubers-soft-robot-image-dataset-from-athens/",
+      "source_organization": "University of Essex; Bendabl; Alsymex",
+      "source_type": "approved_public",
+      "source_license": "CC BY 4.0",
+      "license_evidence": "Official TUBERS project source page states CC BY 4.0 and links to the Zenodo record.",
+      "intended_usage": "Non-exclusive image classification research/prototype; PIPE_DAMAGE and normal-candidate audit only. Preserve attribution and license notice.",
+      "target_categories": [
+        "PIPE_DAMAGE"
+      ],
+      "source_label_summary": "defect / no_defect / after_repair; source labels are candidates, not verified JalRakshak annotations",
+      "media_format": "512x512 PNG images; labels.csv; README with source-recording map",
+      "published_image_count": 361,
+      "published_archive_size": "114 MB",
+      "published_split_metadata": "Source page says selected frames remove near-duplicates; it does not claim train/validation/test partitions.",
+      "capture_group_strategy": "Use README source-recording mapping as group_id; verify all frames from one recording stay in a single split.",
+      "normal_examples_present": true,
+      "acquisition_status": "REJECTED_ABANDONED",
+      "rights_review_status": "NOT_APPROVED_FOR_USE",
+      "annotation_review_status": "PROHIBITED_BY_PROJECT_DECISION",
+      "training_eligibility": "PROHIBITED_BY_PROJECT_DECISION",
+      "acquisition_blocker": "Archive contains 381 images while README/labels.csv describe 361; 22 label rows reference missing files and 42 present files have no label row. Do not import or train until the source publisher reconciles the package.",
+      "local_archive_path": "C:/Users/sachin/Downloads/DS7_DS8_ALS-Field_Trials_Data.zip",
+      "local_archive_size_bytes": 113964936,
+      "local_archive_sha256": "5294F3F8BAB88105EAB4ADE4437D71B42564AC351F474127F71128817941EAC5",
+      "local_download_date_recorded": "2026-11-27",
+      "actual_image_file_count": 381,
+      "actual_image_format_counts": {
+        "PNG": 381
+      },
+      "actual_image_dimensions": {
+        "512x512": 381
+      },
+      "actual_labels_csv_counts": {
+        "defect": 29,
+        "no_defect": 280,
+        "after_repair": 52
+      },
+      "label_paths_missing_files": 22,
+      "present_images_without_label_rows": 42,
+      "exact_duplicate_groups": 0,
+      "perceptual_duplicate_candidate_pairs_phash_distance_le_4": 22,
+      "filename_derived_capture_group_count": 22,
+      "split_metadata": "No train/validation/test split supplied.",
+      "audit_report": "PHASE_7B_TUBERS_ATHENS_AUDIT.md",
+      "required_checks": [
+        "Record archive checksum and verify file list/count against source release.",
+        "Count examples by source label and capture recording.",
+        "Independently review defect images and map only supported taxonomy categories.",
+        "Treat after_repair as its own ambiguous condition until an annotation policy is approved; do not automatically call it normal.",
+        "Treat no_defect as a normal candidate only after the project defines a trainable negative-class contract.",
+        "Verify image and recording duplicates and create group-disjoint evaluation splits.",
+        "Preserve attribution and license notice."
+      ],
+      "rejection_reason": "Archive metadata inconsistencies: 381 image files versus 361 described; 22 label paths missing and 42 files unlabeled. User directed cancellation.",
+      "use_prohibition": "Do not acquire further, annotate, import, train, validate, or test on this source for JalRakshak AI. Existing archive and private staging are retained untouched."
+    }
+  ],
+  "blocked_sources": [
+    {
+      "source_id": "mendeley_water_leakage_v1",
+      "source_name": "water leakage",
+      "source_reference": "https://doi.org/10.17632/xz2nykszbs.1",
+      "source_information_url": "https://data.mendeley.com/datasets/xz2nykszbs/1",
+      "source_organization": "Mendeley Data record contributor displayed as \"xy c\"; original study by Xue et al. (2020)",
+      "source_license": "CC BY 4.0 (as listed on publisher record)",
+      "license_evidence": "Official record lists CC BY 4.0. The cited source paper links to this record and states that study images can be downloaded here. Depositor identity/authority to license the images is not independently confirmed.",
+      "intended_usage": "Potential private LEAKAGE proxy audit; do not import or use until depositor rights authority and archive contents are sufficiently verified. Commercial portfolio use would be allowed only if the stated CC BY license is valid for these images and attribution conditions are followed.",
+      "target_categories": [
+        "LEAKAGE"
+      ],
+      "source_label_summary": "Record says labels are provided in train_json.zip and val_json.zip; annotation schema has not been inspected.",
+      "media_format": "water leakage.rar; train_json.zip; val_json.zip (as listed on record)",
+      "published_image_count": null,
+      "published_count_notes": "Publisher does not state an image count. Secondary sources report conflicting totals; no count accepted until archive inspection.",
+      "published_split_metadata": "Training and validation annotation archives listed; no test split or group metadata confirmed.",
+      "acquisition_status": "BLOCKED_SOURCE_RIGHTS_AND_FILE_METADATA",
+      "rights_review_status": "PENDING_SOURCE_AUTHORITY",
+      "annotation_review_status": "NOT_STARTED",
+      "training_eligibility": "NOT_APPROVED",
+      "blocker": "Mendeley contributor is displayed only as \"xy c\". Public page advertises downloadable files, but the public API file-metadata request returned HTTP 401 in this environment. No archive was downloaded.",
+      "required_checks": [
+        "Obtain publisher/depositor clarification connecting the depositor to the source research team and confirming authority to license the image files under CC BY 4.0.",
+        "Obtain a verified file list and archive download through the official publisher.",
+        "After rights gate passes, privately record archive SHA-256, count and decode images, inspect dimensions/quality, labels, group metadata, and exact/perceptual duplicates.",
+        "Keep augmented versions grouped with source images; do not accept source split integrity without group-level duplicate review.",
+        "Do not import or train until separate rights and independent annotation reviews pass."
+      ]
+    }
+  ],
+  "last_updated": "2026-11-27",
+  "project_decisions": {
+    "tubers_use_prohibition": "All TUBERS sources are removed from active and planned acquisition. The Athens archive is rejected due to archive metadata inconsistencies. Do not use any TUBERS images for JalRakshak annotation, training, validation, or testing. Existing files remain untouched.",
+    "mendeley_status": "Blocked pending source-rights authority clarification and accessible publisher file metadata; no download or import occurred."
+  }
+}

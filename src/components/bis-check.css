@@ -1,0 +1,111 @@
+/* Save as: src/components/bis-check.css
+   Every class starts with "bis-" so nothing else in the app is affected. */
+
+.bis-panel .panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.bis-lang,
+.bis-field input,
+.bis-field select {
+  border: 1px solid #d8e0e6;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  background: #fff;
+  color: inherit;
+  min-width: 0;
+}
+
+.bis-samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 14px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.bis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.bis-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.bis-field small {
+  color: #64748b;
+}
+
+.bis-actions {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.bis-result {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bis-banner {
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: 600;
+}
+.bis-suitable { background: #2e7d4f; color: #fff; }
+.bis-tolerable { background: #f0c25a; color: #3b2a00; }
+.bis-unsuitable { background: #c0392b; color: #fff; }
+.bis-no_data { background: #64748b; color: #fff; }
+
+.bis-invalid {
+  margin: 0;
+  padding-left: 18px;
+  color: #c0392b;
+  font-size: 13px;
+}
+
+.bis-chip {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.bis-chip-ok { background: #2e7d4f; color: #fff; }
+.bis-chip-caution { background: #f0c25a; color: #3b2a00; }
+.bis-chip-fail { background: #c0392b; color: #fff; }
+
+.bis-explain {
+  border: 1px solid #d8e0e6;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.bis-explain p { margin: 8px 0 0; }
+.bis-explain-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.bis-voice-note {
+  display: block;
+  margin-top: 8px;
+  color: #a16207;
+}
+.bis-grid {
+  align-items: end;
+}
