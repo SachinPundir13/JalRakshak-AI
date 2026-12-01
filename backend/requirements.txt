@@ -12,3 +12,4 @@ Pillow>=13,<14
 GeoAlchemy2>=0.17,<1
 pytest==9.2.0
 httpx==0.28.1
+psycopg2-binary
