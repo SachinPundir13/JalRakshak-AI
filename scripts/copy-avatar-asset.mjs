@@ -1,17 +1,22 @@
-import { copyFileSync, mkdirSync, statSync } from 'node:fs'
+﻿import { copyFileSync, mkdirSync, statSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const source = resolve(root, 'frontend/public/models/jalrakshak_avatar.glb')
+
 const target = resolve(root, 'public/models/jalrakshak_avatar.glb')
+const alternateSource = resolve(root, 'frontend/public/models/jalrakshak_avatar.glb')
 
 try {
-  statSync(source)
+  statSync(target)
+  console.log('Existing JalRakshak avatar found in public/models.')
 } catch {
-  throw new Error(`Existing JalRakshak avatar was not found at ${source}`)
+  try {
+    statSync(alternateSource)
+    mkdirSync(dirname(target), { recursive: true })
+    copyFileSync(alternateSource, target)
+    console.log('Copied existing JalRakshak avatar into public/models.')
+  } catch {
+    throw new Error('JalRakshak avatar was not found in either expected location.')
+  }
 }
-
-mkdirSync(dirname(target), { recursive: true })
-copyFileSync(source, target)
-console.log('Prepared the existing JalRakshak avatar for Vite without moving or modifying its source.')
