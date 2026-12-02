@@ -1,5 +1,6 @@
 export type ApiUser = { id: string; full_name: string; email: string; role: 'citizen' | 'field_worker' | 'department_admin' | 'super_admin'; jurisdiction?: string | null; department_id?: string | null }
 export type ApiComplaint = { id: string; public_id: string; title: string; description: string; category: string; priority: string; status: string; address: string; created_at: string; reporter_id: string }
+export type ComplaintUpdate = Partial<{ title: string; description: string; category: string; priority: string; address: string }>
 export type VisionResult = { request_id: string; status: 'classified' | 'needs_review' | 'demo_mode'; mode: 'torchscript_classifier' | 'demo'; model_type: 'torchscript_classifier' | 'demo'; model_name: string | null; model_version: string | null; predicted_category: string | null; confidence: number | null; alternative_categories: { category_id: string; score: number }[]; threshold: number; image_width: number; image_height: number; image_quality: ImageQuality | null; inference_timestamp: string; human_review_required: boolean; explanation: string; disclaimer: string }
 export type VisionStatus = { mode: string; model_configured: boolean; model_available: boolean; model_type: string; model_name: string | null; model_version: string | null; supported_categories: string[]; taxonomy: { category_id: string; label: string; description: string; qualifies: string[]; does_not_qualify: string[] }[]; confidence_threshold: number; message: string }
 export type ImageQuality = { assessment_available: boolean; is_usable: boolean | null; quality_score: number | null; blur_score: number | null; brightness_score: number | null; contrast_score: number | null; image_width: number | null; image_height: number | null; warnings: string[]; suggested_action: string | null }
@@ -104,6 +105,12 @@ export async function createComplaint(payload: { title: string; description: str
 }
 export async function updateComplaintStatus(id: string, status: string, notes?: string) {
   return request<ApiComplaint>(`/complaints/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status, notes }) })
+}
+export async function updateComplaint(id: string, payload: ComplaintUpdate) {
+  return request<ApiComplaint>(`/complaints/${id}`, { method: 'PATCH', body: JSON.stringify(payload) })
+}
+export async function deleteComplaint(id: string) {
+  return request<void>(`/complaints/${id}`, { method: 'DELETE' })
 }
 export async function uploadComplaintImage(id: string, file: File) {
   const body = new FormData(); body.append('file', file)
