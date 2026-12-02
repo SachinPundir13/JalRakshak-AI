@@ -557,11 +557,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
             </button>
           </div>
 
-          <div className="auth-divider"><span />OR CONTINUE WITH<span /></div>
-          <button className="btn btn-outline govt-login" onClick={() => navigate('/login')}>
-            <ShieldCheck size={17} />Government official portal
-          </button>
-          <div className="auth-note"><ShieldCheck size={14} />Your information is protected and handled securely.</div>
+          
+          <div className="auth-note" style={{ marginTop: 20 }}><ShieldCheck size={14} />Your information is protected and handled securely.</div>
         </div>
 
         <div className="auth-footer">
