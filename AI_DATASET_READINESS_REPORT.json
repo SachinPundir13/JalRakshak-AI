@@ -1,0 +1,80 @@
+﻿{
+    "assessment_date":  "2026-11-25",
+    "overall_demo_status":  "synthetic_data_demo_ready_live_operations_unverified",
+    "postgres":  {
+                     "compose_service":  "postgres",
+                     "image":  "postgis/postgis:16-3.4",
+                     "configured_host":  "localhost",
+                     "configured_port":  5432,
+                     "tcp_probe_127_0_0_1_5432":  false,
+                     "docker_available":  false,
+                     "podman_available":  false,
+                     "psql_available":  false,
+                     "pg_ctl_available":  false,
+                     "backend_env_present":  false,
+                     "compose_env_present":  false,
+                     "alembic_head":  "0009_dataset_governance",
+                     "alembic_history_check":  "Passed",
+                     "postgres_runtime_migration_check":  "Not tested",
+                     "database_schema_status":  "Unknown",
+                     "database_backed_dataset_counts":  "Unknown",
+                     "blocker":  "No PostgreSQL server is listening and no local container/runtime/client is available to start or inspect it."
+                 },
+    "local_controlled_workspace":  {
+                                       "dataset_storage_files":  0,
+                                       "intake_release_model_artifacts":  0,
+                                       "release_manifests":  0,
+                                       "model_registry_jsonl_files":  0,
+                                       "model_artifact_files":  0,
+                                       "scanned_directories":  [
+                                                                   "backend/dataset_storage",
+                                                                   "dataset_storage",
+                                                                   "backend/uploads",
+                                                                   "uploads",
+                                                                   "backend/ai/inspection/data",
+                                                                   "backend/ai/inspection/releases"
+                                                               ],
+                                       "database_reference_file_existence_and_hashes":  "Unknown"
+                                   },
+    "synthetic_governance_workflow":  {
+                                          "source":  "isolated SQLite API tests with generated temporary PNG/ZIP fixtures",
+                                          "real_citizen_images_used":  false,
+                                          "training_or_export_of_citizen_images":  false,
+                                          "covered":  [
+                                                          "collection and import",
+                                                          "duplicate and invalid archive handling",
+                                                          "pending rights and rights audit history",
+                                                          "annotation assignment and submission",
+                                                          "self-review denial",
+                                                          "disagreement and independent adjudication",
+                                                          "readiness calculations",
+                                                          "ineligible release denial",
+                                                          "manifest integrity",
+                                                          "release self-approval denial",
+                                                          "independent release approval",
+                                                          "approved export and audit log",
+                                                          "rights revocation blocks export",
+                                                          "storage integrity exclusion",
+                                                          "department and jurisdiction isolation"
+                                                      ],
+                                          "focused_backend_tests":  "17 passed"
+                                      },
+    "verification":  {
+                         "backend":  "115 passed, 1 skipped, 0 failed; 216 warnings",
+                         "backend_skip":  "opt-in PostgreSQL/PostGIS integration test; database unavailable",
+                         "typescript":  "Passed",
+                         "frontend_build":  "Passed with large-chunk and Lucide directive warnings",
+                         "playwright_full":  "16 passed; final summary printed; normal exit code 0",
+                         "playwright_focused_standard_page":  "1 passed; normal exit code 0",
+                         "playwright_focused_avatar":  "1 passed; normal exit code 0",
+                         "alembic_history":  "Passed; one head: 0009_dataset_governance",
+                         "postgresql_postgis_runtime":  "Not tested"
+                     },
+    "training_feasibility":  {
+                                 "based_on_local_evidence":  "not feasible; no authorized local images, approved release, or model artifact found",
+                                 "database_eligibility":  "Unknown",
+                                 "training_run":  false,
+                                 "pytorch_installed":  false,
+                                 "performance_metrics_claimed":  false
+                             }
+}

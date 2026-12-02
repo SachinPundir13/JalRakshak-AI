@@ -1,0 +1,35 @@
+{
+  "architecture": "MobileNetV3-Small baseline runner implemented; no weights loaded",
+  "blockers": [
+    "No authorized images or verified annotations are available in the local controlled workspace.",
+    "PostgreSQL connection timed out, so database-backed dataset releases and image counts are unknown.",
+    "PyTorch and torchvision are not installed in the project backend environment.",
+    "No locally supplied pretrained checkpoint with source, license, and matching SHA-256 is available."
+  ],
+  "dataset_version": null,
+  "evaluation_metrics": null,
+  "limitations": [
+    "No performance claims are available.",
+    "One-class softmax training is intentionally blocked; at least two ready damage categories including LEAKAGE are required.",
+    "The offline candidate registry does not activate application inference."
+  ],
+  "model_version": null,
+  "postgresql_postgis_related": false,
+  "report_date": "2026-11-24",
+  "status": "NOT_RUN",
+  "test_evaluation_executed": false,
+  "training_environment": {
+    "cuda_runtime_test": "not possible without PyTorch",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 6 GiB",
+    "logical_cpu_threads": 8,
+    "opencv": "available",
+    "pillow": "available",
+    "python": "3.14.3",
+    "system_free_memory_gib_at_audit": 9.33,
+    "system_memory_gib": 23.69,
+    "torch": "unavailable",
+    "torchvision": "unavailable"
+  },
+  "training_executed": false,
+  "training_metrics": null
+}
