@@ -19,24 +19,25 @@ const copy = {
 } satisfies Record<Language, Record<string, string | string[]>>
 
 function answer(question: string, language: Language) {
-  const q = question.toLocaleLowerCase()
+  const q = question.normalize('NFC').toLocaleLowerCase()
   if (language === 'hi') {
-    if (/शिकायत|रिसाव|दर्ज|report|leak/.test(q)) return 'नई शिकायत के लिए “शिकायत दर्ज करें” चुनें। समस्या का प्रकार और स्थान लिखें, उपलब्ध हो तो तस्वीर जोड़ें, फिर जमा करें। जमा करने के बाद आपको ट्रैकिंग नंबर मिलेगा।'
+    // status/tracking must be checked before filing, because "शिकायत की स्थिति" contains "शिकायत"
     if (/स्थिति|ट्रैक|track|status/.test(q)) return 'शिकायत ट्रैकिंग पेज पर अपना शिकायत नंबर खोजें। वहाँ प्राप्त, समीक्षा, आवंटित, कार्य प्रगति और समाधान की स्थिति दिखाई जाती है।'
-    if (/जलभराव|पाइप|नल|ढाँचा|damage|infrastructure/.test(q)) return 'जलभराव, टूटी पाइपलाइन या सार्वजनिक नल की समस्या का विवरण और सटीक स्थान साझा करें। प्रशासन समीक्षा करके फील्ड टीम को भेज सकता है।'
-    if (/पानी बच|संरक्षण|save|conserv/.test(q)) return 'रिसते नल ठीक करें, बाल्टी से पानी इस्तेमाल करें, वर्षा जल संचयन करें और पौधों को सुबह या शाम पानी दें।'
+    if (/शिकायत|रिसाव|दर्ज|report|leak/.test(q)) return 'नई शिकायत के लिए “शिकायत दर्ज करें” चुनें। समस्या का प्रकार और स्थान लिखें, उपलब्ध हो तो तस्वीर जोड़ें, फिर जमा करें। जमा करने के बाद आपको ट्रैकिंग नंबर मिलेगा।'
+    if (/जलभराव|पाइप|नल|ढाँचा|ढांचा|damage|infrastructure/.test(q)) return 'जलभराव, टूटी पाइपलाइन या सार्वजनिक नल की समस्या का विवरण और सटीक स्थान साझा करें। प्रशासन समीक्षा करके फील्ड टीम को भेज सकता है।'
+    if (/बचा|बचत|सहेज|संरक्षण|save|conserv/.test(q)) return 'रिसते नल ठीक करें, बाल्टी से पानी इस्तेमाल करें, वर्षा जल संचयन करें और पौधों को सुबह या शाम पानी दें।'
     if (/डैशबोर्ड|dashboard/.test(q)) return 'डैशबोर्ड पर आपकी शिकायतें, उनकी स्थिति और हाल के अपडेट दिखते हैं। मानचित्र पर क्षेत्र के रिपोर्ट किए गए मामले और परिसंपत्तियाँ देखी जा सकती हैं।'
     if (/गुणवत्ता|पीने|contamin|quality/.test(q)) return 'पानी की गुणवत्ता तस्वीर से तय नहीं की जा सकती। संदिग्ध गुणवत्ता की शिकायत दर्ज करें; पुष्टि के लिए प्रयोगशाला जाँच आवश्यक है।'
     return 'मैं शिकायत दर्ज करने, उसकी स्थिति देखने, सामान्य जल अवसंरचना समस्याएँ समझने और जल संरक्षण के बारे में मदद कर सकता हूँ। कृपया इनमें से कोई विषय पूछें।'
   }
-  if (/report|register|leak|complaint|submit/.test(q)) return 'Choose “Open complaint form”, select the issue type, enter a clear location or landmark, describe what you observed, and attach a photo if available. Submit the form and keep the tracking number.'
+  // status/tracking first, because "track my complaint" contains "complaint"
   if (/track|status|dashboard/.test(q)) return 'Open Complaint tracking and search for your complaint reference. The portal shows submitted, review, assignment, in-progress, and resolved updates. Your dashboard summarizes your own reports.'
+  if (/report|register|leak|complaint|submit/.test(q)) return 'Choose “Open complaint form”, select the issue type, enter a clear location or landmark, describe what you observed, and attach a photo if available. Submit the form and keep the tracking number.'
   if (/waterlog|pipeline|tap|damage|infrastructure/.test(q)) return 'Waterlogging means water is collecting where it should drain away. For a damaged pipeline or broken public tap, report the exact location and visible symptoms so the local team can inspect it.'
   if (/conserv|save|reduce|rain/.test(q)) return 'Repair leaking taps, use a bucket where practical, collect rainwater, reuse suitable greywater for plants, and water gardens in the cooler morning or evening hours.'
   if (/quality|contamin|safe to drink/.test(q)) return 'A photograph cannot confirm water contamination or whether water is safe to drink. Report the concern and rely on a verified laboratory test or official advisory.'
   return 'I can explain complaint registration and tracking, common water infrastructure issues, dashboard information, and conservation. Try one of the suggested questions below.'
 }
-
 // ---------------------------------------------------------------- voice choice
 // Browsers do not report a voice's gender, so voices are recognised by name. ONLY voices
 // recognised as male are ever listed or used. If none exists, nothing is spoken.
